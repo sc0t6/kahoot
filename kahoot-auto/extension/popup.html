@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui; width: 280px; margin: 12px; color: #161616; }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  label { display: block; margin: 8px 0 2px; font-weight: 600; }
+  input[type="text"], select { width: 100%; box-sizing: border-box; padding: 5px; }
+  input[type="range"] { width: 100%; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  #delayVal { font-family: monospace; min-width: 64px; }
+  .hint { color: #666; font-size: 11px; margin-top: 10px; line-height: 1.4; }
+</style>
+</head>
+<body>
+  <h1>Kahoot Auto Answerer</h1>
+
+  <div class="row">
+    <input type="checkbox" id="enabled">
+    <label for="enabled" style="margin:0">Enabled</label>
+  </div>
+
+  <label for="mode">Mode</label>
+  <select id="mode">
+    <option value="correct">Correct answers (public key)</option>
+    <option value="random">Random</option>
+  </select>
+
+  <label for="delayMs">Answer delay (0-1500ms)</label>
+  <div class="row">
+    <input type="range" id="delayMs" min="0" max="1500" step="50">
+    <span id="delayVal"></span>
+  </div>
+
+  <label for="quizId">Quiz ID (optional)</label>
+  <input type="text" id="quizId" placeholder="uuid or host lobby URL">
+  <div class="hint">Leave empty to auto-resolve from the game. Set it for private/unlisted quizzes the API exposes. 0ms = instant answer.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

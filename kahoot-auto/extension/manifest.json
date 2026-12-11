@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Kahoot Auto Answerer",
+  "version": "1.0.0",
+  "description": "Answers Kahoot questions automatically using the public answer key. Fast: responds 0-1500ms after each question starts.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://kahoot.it/*",
+    "https://*.kahoot.it/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kahoot Auto Answerer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://kahoot.it/*", "https://*.kahoot.it/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://kahoot.it/*", "https://*.kahoot.it/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahoot Auto Answerer</title>
+<style>
+  html,body{margin:0;height:100%;background:#111}
+  #kahoot{position:fixed;inset:0;width:100%;height:100%;border:0}
+  #panel{position:fixed;top:10px;left:10px;z-index:10;max-width:340px;
+    background:rgba(10,10,14,.92);color:#eee;font:13px/1.5 system-ui,sans-serif;
+    padding:12px 14px;border:1px solid #444;border-radius:8px}
+  #panel h1{font-size:15px;margin:0 0 6px}
+  #panel code{background:#222;padding:1px 5px;border-radius:4px}
+  #panel a{color:#7CFC9A}
+  #panel button{margin-top:8px;background:#222;color:#eee;border:1px solid #555;
+    border-radius:5px;padding:4px 10px;cursor:pointer}
+  .small{color:#999;font-size:11px}
+</style>
+</head>
+<body>
+  <!-- Real Kahoot, embedded. The extension (all_frames) injects into this
+       frame and auto-answers. No extension? Frame still works manually. -->
+  <iframe id="kahoot" src="https://kahoot.it/" allowfullscreen></iframe>
+
+  <div id="panel">
+    <h1>Kahoot Auto Answerer</h1>
+    <div>1. Install the extension once: open <code>chrome://extensions</code>,
+      enable <b>Developer mode</b>, <b>Load unpacked</b>, pick the
+      <code>kahoot-auto\extension</code> folder.</div>
+    <div>2. Enter your PIN in Kahoot on the right like normal. Questions get
+      answered automatically (0-1500ms, toolbar popup sets the delay).</div>
+    <div>3. No extension? Run <code>kahoot-auto.bat</code> next to this file —
+      same auto-answerer as a standalone bot.</div>
+    <button id="toggle">hide panel</button>
+    <button onclick="document.getElementById('kahoot').src='https://kahoot.it/'">reload kahoot</button>
+    <p class="small">If the frame stays blank, Kahoot is blocking embeds on that
+      page — open <a href="https://kahoot.it/" target="_blank">kahoot.it</a> in a
+      normal tab instead; the extension works there too.</p>
+  </div>
+<script>
+  const p = document.getElementById('panel'), b = document.getElementById('toggle');
+  b.onclick = () => {
+    const hidden = p.dataset.hidden === '1';
+    p.dataset.hidden = hidden ? '' : '1';
+    p.querySelectorAll('div,p').forEach(e => e.style.display = hidden ? '' : 'none');
+    b.textContent = hidden ? 'hide panel' : 'show panel';
+  };
+</script>
+</body>
+</html>
